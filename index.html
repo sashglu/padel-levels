@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel levels: a 1-minute coach survey</title>
+<meta name="claude:search" content="A short anonymous survey for padel coaches about how they rank playing levels. The coach picks a language, answers a few one-tap comparisons between groups of players by age and experience, and says how they name levels. Mobile-first page in dark blue with a padel court motif, in seven languages.">
+<style>
+:root{--bg:#071a33;--bg2:#0c2748;--card:#12345e;--line:#24508a;--ink:#f3f7ff;--mut:#9db6d8;--acc:#ffd43b;--acc2:#3da5ff;--ok:#42d392}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#12386a 0%,var(--bg) 60%);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Hebrew",sans-serif;display:flex;justify-content:center}
+#app{width:100%;max-width:460px;min-height:100vh;min-height:100dvh;padding:14px 18px 28px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--mut)}
+.brand svg{width:26px;height:26px;flex:none}
+select.lang{background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px}
+.bar{height:5px;border-radius:9px;background:#0d2a4e;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));border-radius:9px;transition:width .35s}
+main{flex:1;display:flex;flex-direction:column}
+h1{font-size:28px;line-height:1.15;margin:18px 0 12px;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.25;margin:6px 0 6px}
+p{margin:0 0 12px;color:var(--mut)}
+.hint{font-size:14px;color:var(--mut);margin-bottom:14px}
+.step{font-size:13px;color:var(--acc);font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+.court{margin:8px auto 14px;width:150px;display:block;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.pill{background:var(--bg2);border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;cursor:pointer;min-height:46px}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#1a2a00;font-weight:700}
+.grp{display:block;width:100%;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 16px;color:var(--ink);font:inherit;cursor:pointer;min-height:86px;transition:transform .08s,border-color .15s}
+.grp:active{transform:scale(.985)}
+.grp.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(255,212,59,.25)}
+.grp b{display:block;font-size:19px;margin-bottom:3px}
+.grp span{color:var(--mut);font-size:14.5px}
+.grp .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-bottom:7px;background:#0b2545;color:var(--acc2)}
+.grp .tag.ad{color:#ffb86b}
+.vs{text-align:center;color:var(--mut);font-size:13px;font-weight:700;margin:8px 0;letter-spacing:.1em}
+.same{width:100%;margin-top:12px;background:transparent;border:1.5px dashed var(--line);color:var(--ink);border-radius:14px;padding:13px;font:inherit;font-size:15px;cursor:pointer;min-height:48px}
+.same.on{border-style:solid;border-color:var(--acc);color:var(--acc)}
+input[type=text],textarea{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;padding:13px 14px;margin:4px 0 14px}
+textarea{min-height:84px;resize:vertical}
+::placeholder{color:#6f8db5}
+.cta{margin-top:auto;padding-top:14px;display:flex;gap:10px}
+.btn{flex:1;background:var(--acc);color:#1a2a00;border:0;border-radius:16px;padding:16px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;min-height:54px}
+.btn[disabled]{opacity:.35;cursor:default}
+.back{flex:none;background:transparent;border:1.5px solid var(--line);color:var(--mut);border-radius:16px;padding:0 18px;font:inherit;font-size:18px;cursor:pointer}
+.note{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}
+.done{text-align:center;margin-top:60px}
+.done .ok{width:74px;height:74px;border-radius:50%;background:rgba(66,211,146,.15);display:grid;place-items:center;margin:0 auto 18px;color:var(--ok);font-size:38px}
+.prev{background:#3a2a00;color:var(--acc);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:14px;text-align:center}
+[dir=rtl] .back{transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="2" width="22" height="28" rx="3" fill="none" stroke="#3da5ff" stroke-width="2"/><path d="M5 16h22M16 8v16M5 8h22M5 24h22" stroke="#3da5ff" stroke-width="1.6"/><circle cx="22" cy="12" r="2.4" fill="#ffd43b"/></svg>
+      <span id="brand">PADEL LEVELS</span>
+    </div>
+    <select class="lang" id="lang" aria-label="Language"></select>
+  </header>
+  <div class="bar"><i id="prog"></i></div>
+  <main id="main"></main>
+</div>
+<script>
+"use strict";
+// Where answers go. On the Claude preview nothing is saved.
+var ENDPOINT = /claude|localhost|^$/.test(location.hostname) ? null : "https://jowsztmavmsbwnmmnnba.supabase.co/rest/v1/responses";
+var PUBKEY = "sb_publishable_nQDT6rvkLKECYxus5vbU6Q_B5wKqhAT"; // public, insert-only key
+
+var LANGS = {es:"Español",en:"English",pt:"Português",fr:"Français",it:"Italiano",ru:"Русский",he:"עברית"};
+var T = {
+en:{brand:"PADEL LEVELS",title:"How do you rank padel levels?",intro:"I'm Sasha, a padel coach. I'm researching how coaches around the world compare levels across ages, for a coaching project I'm building.",intro2:"8 quick taps, about one minute. Anonymous: no name, no email.",start:"Start",step:"QUESTION",who_q:"Who do you coach?",who:["Kids","Adults","Both"],years_q:"How many years have you been coaching?",country:"Country (optional)",next:"Next",pair_q:"Which group plays at a higher level?",pair_hint:"Think of a typical group. Who could handle the harder drill?",same:"About the same level",vs:"OR",kids:"KIDS",adults:"ADULTS",ages:"Ages {a}",kb:"Beginners, first year of padel",ka:"Advanced, 2+ years of training",a:["New to padel","Regular players","Club match players","Competitive"],ad:["First months on court","About one year, once or twice a week","2 to 3 years, play matches at the club","Play tournaments"],names_q:"How do you name adult levels?",n:["Beginner / Intermediate / Advanced","Numbers (1.0 to 7.0)","Categories (1st to 5th, A B C D)","My own system"],names_ph:"Your level names, from lowest to highest (optional)",kid_q:"How many levels do you use for kids of the same age?",note_q:"Anything to add? (optional)",note_ph:"For example: when does a kid train like an adult?",send:"Send my answers",thanks:"Thank you!",thanks2:"Your answers were saved. They will help build a clearer level ladder for coaches everywhere.",prev:"Preview only: answers are not saved here.",err:"Could not send. Please try again."},
+es:{brand:"NIVELES DE PÁDEL",title:"¿Cómo clasificas los niveles de pádel?",intro:"Soy Sasha, entrenador de pádel. Estoy investigando cómo los entrenadores de todo el mundo comparan los niveles entre edades, para un proyecto de entrenamiento que estoy creando.",intro2:"8 toques rápidos, un minuto. Anónimo: sin nombre ni email.",start:"Empezar",step:"PREGUNTA",who_q:"¿A quién entrenas?",who:["Niños","Adultos","Ambos"],years_q:"¿Cuántos años llevas entrenando?",country:"País (opcional)",next:"Siguiente",pair_q:"¿Qué grupo tiene más nivel?",pair_hint:"Piensa en un grupo típico. ¿Quién podría con el ejercicio más difícil?",same:"Más o menos el mismo nivel",vs:"O",kids:"NIÑOS",adults:"ADULTOS",ages:"{a} años",kb:"Iniciación, primer año de pádel",ka:"Avanzados, más de 2 años entrenando",a:["Nuevos en el pádel","Juegan con regularidad","Juegan partidos en el club","Competición"],ad:["Primeros meses en pista","Un año aprox., una o dos veces por semana","2 o 3 años, juegan partidos en el club","Juegan torneos"],names_q:"¿Cómo llamas a los niveles de adultos?",n:["Iniciación / Intermedio / Avanzado","Números (1.0 a 7.0)","Categorías (1ª a 5ª, A B C D)","Mi propio sistema"],names_ph:"Tus nombres de nivel, del más bajo al más alto (opcional)",kid_q:"¿Cuántos niveles usas para niños de la misma edad?",note_q:"¿Algo que añadir? (opcional)",note_ph:"Por ejemplo: ¿cuándo entrena un niño como un adulto?",send:"Enviar mis respuestas",thanks:"¡Gracias!",thanks2:"Tus respuestas se han guardado. Ayudarán a crear una escala de niveles más clara para entrenadores de todo el mundo.",prev:"Solo vista previa: aquí no se guardan las respuestas.",err:"No se pudo enviar. Inténtalo de nuevo."},
+pt:{brand:"NÍVEIS DE PADEL",title:"Como classificas os níveis de padel?",intro:"Sou o Sasha, treinador de padel. Estou a investigar como treinadores de todo o mundo comparam os níveis entre idades, para um projeto de treino que estou a criar.",intro2:"8 toques rápidos, um minuto. Anónimo: sem nome nem email.",start:"Começar",step:"PERGUNTA",who_q:"Quem treinas?",who:["Crianças","Adultos","Ambos"],years_q:"Há quantos anos és treinador?",country:"País (opcional)",next:"Seguinte",pair_q:"Que grupo tem mais nível?",pair_hint:"Pensa num grupo típico. Quem aguentava o exercício mais difícil?",same:"Mais ou menos o mesmo nível",vs:"OU",kids:"CRIANÇAS",adults:"ADULTOS",ages:"{a} anos",kb:"Iniciação, primeiro ano de padel",ka:"Avançados, mais de 2 anos de treino",a:["Novos no padel","Jogam com regularidade","Jogam jogos no clube","Competição"],ad:["Primeiros meses em campo","Cerca de um ano, uma ou duas vezes por semana","2 a 3 anos, jogam jogos no clube","Jogam torneios"],names_q:"Como chamas aos níveis de adultos?",n:["Iniciação / Intermédio / Avançado","Números (1.0 a 7.0)","Categorias (1ª a 5ª, A B C D)","O meu próprio sistema"],names_ph:"Os teus nomes de nível, do mais baixo ao mais alto (opcional)",kid_q:"Quantos níveis usas para crianças da mesma idade?",note_q:"Algo a acrescentar? (opcional)",note_ph:"Por exemplo: quando é que uma criança treina como um adulto?",send:"Enviar as minhas respostas",thanks:"Obrigado!",thanks2:"As tuas respostas foram guardadas. Vão ajudar a criar uma escala de níveis mais clara para treinadores de todo o mundo.",prev:"Só pré-visualização: aqui as respostas não são guardadas.",err:"Não foi possível enviar. Tenta de novo."},
+fr:{brand:"NIVEAUX DE PADEL",title:"Comment classez-vous les niveaux de padel ?",intro:"Je suis Sasha, entraîneur de padel. J'étudie comment les entraîneurs du monde entier comparent les niveaux selon les âges, pour un projet d'entraînement que je construis.",intro2:"8 réponses rapides, une minute. Anonyme : ni nom, ni email.",start:"Commencer",step:"QUESTION",who_q:"Qui entraînez-vous ?",who:["Enfants","Adultes","Les deux"],years_q:"Depuis combien d'années entraînez-vous ?",country:"Pays (facultatif)",next:"Suivant",pair_q:"Quel groupe a le meilleur niveau ?",pair_hint:"Pensez à un groupe typique. Qui réussirait l'exercice le plus difficile ?",same:"À peu près le même niveau",vs:"OU",kids:"ENFANTS",adults:"ADULTES",ages:"{a} ans",kb:"Débutants, première année de padel",ka:"Avancés, plus de 2 ans d'entraînement",a:["Nouveaux au padel","Joueurs réguliers","Joueurs de matchs en club","Compétition"],ad:["Premiers mois sur le terrain","Environ un an, une à deux fois par semaine","2 à 3 ans, jouent des matchs au club","Jouent des tournois"],names_q:"Comment nommez-vous les niveaux adultes ?",n:["Débutant / Intermédiaire / Avancé","Chiffres (1.0 à 7.0)","Catégories (P25 à P1000, A B C D)","Mon propre système"],names_ph:"Vos noms de niveaux, du plus bas au plus haut (facultatif)",kid_q:"Combien de niveaux utilisez-vous pour des enfants du même âge ?",note_q:"Quelque chose à ajouter ? (facultatif)",note_ph:"Par exemple : quand un enfant s'entraîne-t-il comme un adulte ?",send:"Envoyer mes réponses",thanks:"Merci !",thanks2:"Vos réponses sont enregistrées. Elles aideront à construire une échelle de niveaux plus claire pour les entraîneurs du monde entier.",prev:"Aperçu seulement : les réponses ne sont pas enregistrées ici.",err:"Envoi impossible. Réessayez."},
+it:{brand:"LIVELLI DI PADEL",title:"Come classifichi i livelli di padel?",intro:"Sono Sasha, istruttore di padel. Sto studiando come gli istruttori di tutto il mondo confrontano i livelli tra le età, per un progetto di allenamento che sto costruendo.",intro2:"8 tocchi veloci, un minuto. Anonimo: niente nome, niente email.",start:"Inizia",step:"DOMANDA",who_q:"Chi alleni?",who:["Bambini","Adulti","Entrambi"],years_q:"Da quanti anni alleni?",country:"Paese (facoltativo)",next:"Avanti",pair_q:"Quale gruppo ha il livello più alto?",pair_hint:"Pensa a un gruppo tipico. Chi riuscirebbe nell'esercizio più difficile?",same:"Più o meno lo stesso livello",vs:"O",kids:"BAMBINI",adults:"ADULTI",ages:"{a} anni",kb:"Principianti, primo anno di padel",ka:"Avanzati, più di 2 anni di allenamento",a:["Nuovi al padel","Giocatori regolari","Giocano partite al circolo","Agonisti"],ad:["Primi mesi in campo","Circa un anno, una o due volte a settimana","2 o 3 anni, giocano partite al circolo","Giocano tornei"],names_q:"Come chiami i livelli degli adulti?",n:["Principiante / Intermedio / Avanzato","Numeri (1.0 a 7.0)","Categorie (1ª a 4ª, A B C D)","Un mio sistema"],names_ph:"I tuoi nomi dei livelli, dal più basso al più alto (facoltativo)",kid_q:"Quanti livelli usi per bambini della stessa età?",note_q:"Qualcosa da aggiungere? (facoltativo)",note_ph:"Per esempio: quando un bambino si allena come un adulto?",send:"Invia le mie risposte",thanks:"Grazie!",thanks2:"Le tue risposte sono state salvate. Aiuteranno a costruire una scala di livelli più chiara per gli istruttori di tutto il mondo.",prev:"Solo anteprima: qui le risposte non vengono salvate.",err:"Invio non riuscito. Riprova."},
+ru:{brand:"УРОВНИ В ПАДЕЛЕ",title:"Как вы делите игроков по уровням?",intro:"Я Саша, тренер по паделу. Я изучаю, как тренеры в разных странах сравнивают уровни игроков разного возраста. Это нужно для тренерского проекта, который я создаю.",intro2:"8 быстрых нажатий, одна минута. Анонимно: без имени и почты.",start:"Начать",step:"ВОПРОС",who_q:"Кого вы тренируете?",who:["Детей","Взрослых","И тех, и других"],years_q:"Сколько лет вы тренируете?",country:"Страна (по желанию)",next:"Дальше",pair_q:"У какой группы уровень выше?",pair_hint:"Представьте обычную группу. Кто справится с более сложным упражнением?",same:"Примерно одинаковый уровень",vs:"ИЛИ",kids:"ДЕТИ",adults:"ВЗРОСЛЫЕ",ages:"{a} лет",kb:"Начинающие, первый год в паделе",ka:"Продвинутые, тренируются больше 2 лет",a:["Новички","Играют регулярно","Играют матчи в клубе","Соревнуются"],ad:["Первые месяцы на корте","Около года, один или два раза в неделю","2 или 3 года, играют матчи в клубе","Играют турниры"],names_q:"Как вы называете уровни взрослых?",n:["Начинающий / Средний / Продвинутый","Цифры (от 1.0 до 7.0)","Категории (A B C D)","Своя система"],names_ph:"Ваши названия уровней, от низшего к высшему (по желанию)",kid_q:"Сколько уровней у вас для детей одного возраста?",note_q:"Хотите что-то добавить? (по желанию)",note_ph:"Например: когда ребёнок тренируется как взрослый?",send:"Отправить ответы",thanks:"Спасибо!",thanks2:"Ваши ответы сохранены. Они помогут построить понятную шкалу уровней для тренеров во всём мире.",prev:"Только просмотр: здесь ответы не сохраняются.",err:"Не удалось отправить. Попробуйте ещё раз."},
+he:{brand:"רמות בפאדל",title:"איך אתה מדרג רמות בפאדל?",intro:"אני סשה, מאמן פאדל. אני חוקר איך מאמנים בעולם משווים רמות בין גילאים, בשביל פרויקט אימון שאני בונה.",intro2:"8 לחיצות קצרות, בערך דקה. אנונימי: בלי שם ובלי מייל.",start:"מתחילים",step:"שאלה",who_q:"את מי אתה מאמן?",who:["ילדים","מבוגרים","גם וגם"],years_q:"כמה שנים אתה מאמן?",country:"מדינה (לא חובה)",next:"הבא",pair_q:"איזו קבוצה ברמה גבוהה יותר?",pair_hint:"תחשוב על קבוצה רגילה. מי תצליח בתרגיל הקשה יותר?",same:"בערך אותה רמה",vs:"או",kids:"ילדים",adults:"מבוגרים",ages:"גילאי {a}",kb:"מתחילים, שנה ראשונה בפאדל",ka:"מתקדמים, מתאמנים יותר משנתיים",a:["חדשים בפאדל","משחקים קבוע","משחקים משחקים במועדון","תחרותיים"],ad:["חודשים ראשונים על המגרש","בערך שנה, פעם או פעמיים בשבוע","שנתיים או שלוש, משחקים משחקים במועדון","משחקים בטורנירים"],names_q:"איך אתה קורא לרמות של מבוגרים?",n:["מתחילים / בינוניים / מתקדמים","מספרים (1.0 עד 7.0)","קטגוריות (1 עד 5, A B C D)","שיטה משלי"],names_ph:"שמות הרמות שלך, מהנמוכה לגבוהה (לא חובה)",kid_q:"כמה רמות יש לך לילדים באותו גיל?",note_q:"משהו להוסיף? (לא חובה)",note_ph:"לדוגמה: מתי ילד מתאמן כמו מבוגר?",send:"שלח את התשובות",thanks:"תודה!",thanks2:"התשובות נשמרו. הן יעזרו לבנות סולם רמות ברור למאמנים בכל העולם.",prev:"תצוגה מקדימה בלבד: כאן התשובות לא נשמרות.",err:"השליחה נכשלה. נסה שוב."}
+};
+
+// The groups we compare. k<ageIndex><b|a> = kids, a<1..4> = adults.
+var AGES = ["6\u20138","9\u201311","12\u201314","15\u201317"].map(function(x){return "\u2066"+x+"\u2069"});
+// Only pairs where coaches can honestly disagree (obvious ones are left out).
+var KK = [["k0a","k1b"],["k0a","k2b"],["k0a","k3b"],["k1a","k2b"],["k1a","k3b"],["k2a","k3b"]];
+var KA = [["k0b","a1"],["k1b","a1"],["k2b","a1"],["k3b","a1"],["k2b","a2"],["k3b","a2"],
+          ["k0a","a1"],["k1a","a1"],["k2a","a1"],["k3a","a1"],["k0a","a2"],["k1a","a2"],["k2a","a2"],["k3a","a2"],
+          ["k1a","a3"],["k2a","a3"],["k3a","a3"],["k2a","a4"],["k3a","a4"]];
+var NPAIRS = 5;
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pickPairs(){
+  var out=shuffle(KK.slice()).slice(0,2).concat(shuffle(KA.slice()).slice(0,3));
+  return shuffle(out).map(function(p){return Math.random()<.5?[p[0],p[1]]:[p[1],p[0]]});
+}
+
+var S = {lang:"en",i:0,who:null,years:null,country:"",pairs:pickPairs(),ans:[],names:null,namesText:"",kid:null,note:"",sent:false};
+var TOTAL = 1+NPAIRS+1; // profile, pairs, names (the last screen also sends)
+
+function detectLang(){
+  var h=(location.hash||"").replace("#","");
+  if(LANGS[h])return h;
+  var n=(navigator.language||"en").slice(0,2).toLowerCase();
+  if(n==="iw")n="he";
+  return LANGS[n]?n:"en";
+}
+function t(k){return T[S.lang][k]}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+function groupCard(id,on,cb){
+  var b=el("button","grp"+(on?" on":""));b.type="button";
+  var kid=id[0]==="k";
+  var tag=el("span","tag"+(kid?"":" ad"),kid?t("kids"):t("adults"));
+  var title,sub;
+  if(kid){title=t("ages").replace("{a}",AGES[+id[1]]);sub=id[2]==="b"?t("kb"):t("ka")}
+  else{var n=+id[1]-1;title=t("a")[n];sub=t("ad")[n]}
+  b.appendChild(tag);b.appendChild(el("b",null,title));b.appendChild(el("span",null,sub));
+  b.onclick=cb;return b;
+}
+function pills(list,cur,cb){
+  var w=el("div","pills");
+  list.forEach(function(lbl,ix){var p=el("button","pill"+(cur===ix?" on":""),lbl);p.type="button";p.onclick=function(){cb(ix)};w.appendChild(p)});
+  return w;
+}
+function cta(label,enabled,onNext,showBack){
+  var c=el("div","cta");
+  if(showBack){var bk=el("button","back","\u2190");bk.type="button";bk.setAttribute("aria-label","Back");bk.onclick=function(){S.i--;render()};c.appendChild(bk)}
+  var b=el("button","btn",label);b.type="button";b.disabled=!enabled;b.onclick=onNext;c.appendChild(b);
+  return c;
+}
+function go(n){S.i=n;render();window.scrollTo(0,0)}
+
+function render(){
+  var m=document.getElementById("main");m.textContent="";
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==="he"?"rtl":"ltr";
+  document.getElementById("brand").textContent=t("brand");
+  document.getElementById("prog").style.width=(S.sent?100:Math.round(100*Math.max(0,S.i)/(TOTAL+1)))+"%";
+  if(S.sent){
+    var d=el("div","done");var ok=el("div","ok","\u2713");d.appendChild(ok);
+    d.appendChild(el("h1",null,t("thanks")));d.appendChild(el("p",null,t("thanks2")));
+    if(!ENDPOINT)d.appendChild(el("div","prev",t("prev")));
+    m.appendChild(d);return;
+  }
+  if(S.i===0){ // welcome
+    m.insertAdjacentHTML("beforeend",'<svg class="court" viewBox="0 0 150 90" aria-hidden="true"><rect x="3" y="3" width="144" height="84" rx="6" fill="#0e3b78" stroke="#3da5ff" stroke-width="2"/><path d="M75 3v84M35 3v84M115 3v84M35 45h80" stroke="#cfe6ff" stroke-width="1.5" fill="none"/><circle cx="96" cy="30" r="4" fill="#ffd43b"/></svg>');
+    m.appendChild(el("h1",null,t("title")));
+    m.appendChild(el("p",null,t("intro")));
+    m.appendChild(el("p",null,t("intro2")));
+    m.appendChild(cta(t("start"),true,function(){go(1)},false));
+    if(!ENDPOINT)m.appendChild(el("div","prev",t("prev")));
+    return;
+  }
+  m.appendChild(el("div","step",t("step")+" "+S.i+" / "+TOTAL));
+  if(S.i===1){ // profile
+    m.appendChild(el("h2",null,t("who_q")));
+    m.appendChild(pills(t("who"),S.who,function(ix){S.who=ix;render()}));
+    m.appendChild(el("h2",null,t("years_q")));
+    m.appendChild(pills(["< 2","2\u20135","6\u201310","10+"].map(function(x){return "\u2066"+x+"\u2069"}),S.years,function(ix){S.years=ix;render()}));
+    var c=el("input");c.type="text";c.id="country";c.maxLength=40;c.placeholder=t("country");c.value=S.country;c.oninput=function(){S.country=c.value};
+    m.appendChild(c);
+    m.appendChild(cta(t("next"),S.who!=null&&S.years!=null,function(){go(2)},true));
+    return;
+  }
+  if(S.i>=2&&S.i<2+NPAIRS){ // one comparison per screen
+    var k=S.i-2,p=S.pairs[k],cur=S.ans[k];
+    m.appendChild(el("h2",null,t("pair_q")));
+    m.appendChild(el("div","hint",t("pair_hint")));
+    function choose(v){S.ans[k]=v;render();setTimeout(function(){if(S.i===k+2)go(S.i+1)},260)}
+    m.appendChild(groupCard(p[0],cur==="a",function(){choose("a")}));
+    m.appendChild(el("div","vs",t("vs")));
+    m.appendChild(groupCard(p[1],cur==="b",function(){choose("b")}));
+    var s=el("button","same"+(cur==="same"?" on":""),"= "+t("same"));s.type="button";s.onclick=function(){choose("same")};m.appendChild(s);
+    m.appendChild(cta(t("next"),cur!=null,function(){go(S.i+1)},true));
+    return;
+  }
+  // level names + send
+  m.appendChild(el("h2",null,t("names_q")));
+  m.appendChild(pills(t("n"),S.names,function(ix){S.names=ix;render()}));
+  var nt=el("input");nt.type="text";nt.id="names";nt.maxLength=200;nt.placeholder=t("names_ph");nt.value=S.namesText;nt.oninput=function(){S.namesText=nt.value};m.appendChild(nt);
+  m.appendChild(el("h2",null,t("kid_q")));
+  m.appendChild(pills(["1","2","3","\u20664+\u2069"],S.kid,function(ix){S.kid=ix;render()}));
+  m.appendChild(el("h2",null,t("note_q")));
+  var ta=el("textarea");ta.id="note";ta.maxLength=600;ta.placeholder=t("note_ph");ta.value=S.note;ta.oninput=function(){S.note=ta.value};m.appendChild(ta);
+  var errBox=el("div","note","");
+  m.appendChild(cta(t("send"),S.names!=null,function(ev){
+    var btn=ev.currentTarget;btn.disabled=true;
+    var body={v:1,lang:S.lang,who:["kids","adults","both"][S.who],years:["<2","2-5","6-10","10+"][S.years],country:S.country.trim().slice(0,40),
+      pairs:S.pairs.map(function(p,ix){return {a:p[0],b:p[1],r:S.ans[ix]}}),
+      names:["bia","numbers","categories","own"][S.names],namesText:S.namesText.trim().slice(0,200),kidLevels:S.kid==null?null:["1","2","3","4+"][S.kid],note:S.note.trim().slice(0,600)};
+    if(!ENDPOINT){S.sent=true;render();return}
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBKEY,"Prefer":"return=minimal"},body:JSON.stringify({data:body})})
+      .then(function(r){if(!r.ok)throw 0;S.sent=true;render()})
+      .catch(function(){btn.disabled=false;errBox.textContent=t("err")});
+  },true));
+  m.appendChild(errBox);
+}
+
+(function boot(){
+  S.lang=detectLang();
+  var sel=document.getElementById("lang");
+  Object.keys(LANGS).forEach(function(k){var o=el("option",null,LANGS[k]);o.value=k;sel.appendChild(o)});
+  sel.value=S.lang;sel.onchange=function(){S.lang=sel.value;render()};
+  render();
+})();
+</script>
+</body>
+</html>
